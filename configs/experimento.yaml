@@ -20,9 +20,13 @@ treino:
   lr: 1.0e-4
   weight_decay: 0.01
   batch_size: 16
-  max_epocas: 30
-  paciencia: 7
+  max_passos: 2070             # = 30 épocas com 100% do treino (69 lotes de 16); igual em todas as frações
+  avaliar_a_cada_passos: 69    # validação a cada 69 passos (1 época com 100%)
+  paciencia: 7                 # avaliações sem melhora na AUC de validação
   precisao_mista: true
+  salvar_pesos:                # só estes treinos guardam .pt (mapas de calor)
+    sementes: [0]
+    fracoes: [0.05, 1.00]
 aumento:
   rotacao_graus: 10
   zoom: [0.9, 1.1]

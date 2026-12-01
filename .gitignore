@@ -6,6 +6,7 @@ data/processed/*
 !data/processed/ordem_treino.csv
 checkpoints/
 results/logs/
+results/fumaca*/
 __pycache__/
 *.pt
 *.pth

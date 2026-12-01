@@ -25,6 +25,6 @@ def append_row(path, row):
     new.to_csv(path, index=False)
 
 
-def save_preds(name, df):
-    PREDS.mkdir(parents=True, exist_ok=True)
-    df[["image_id", "conjunto", "rotulo", "score"]].to_csv(PREDS / f"{name}.csv", index=False)
+def save_preds(name, df, folder=PREDS):
+    folder.mkdir(parents=True, exist_ok=True)
+    df[["image_id", "conjunto", "rotulo", "score"]].to_csv(folder / f"{name}.csv", index=False)

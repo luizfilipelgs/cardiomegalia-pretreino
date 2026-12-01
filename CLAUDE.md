@@ -12,8 +12,8 @@ canina quando há poucos dados veterinários rotulados?
 - O conjunto de teste nunca escolhe hiperparâmetros, parada antecipada ou limiar de decisão:
   isso só com a validação.
 - Não commitar plans/, data/ (exceto splits.csv e ordem_treino.csv), checkpoints/ nem .venv. Só commitar quando o usuário pedir.
-- Antes de treinos longos, rodar o teste de cronômetro (1 epoch, 100% dos dados) e informar
-  o tempo total estimado.
+- Antes de treinos longos, rodar o teste de fumaça (`04_e3_finetune.py --fumaca`, semente 0,
+  5% e 100%) e informar o tempo total estimado.
 - Treinos longos rodam em tmux, com log em results/logs/.
 - Ao explicar algo ao usuário, definir termos técnicos entre parênteses (ele é leigo em pesquisa).
 
@@ -27,8 +27,9 @@ canina quando há poucos dados veterinários rotulados?
   (A) torchxrayvision densenet121-res224-chex (1 canal, normalização de -1024 a 1024);
   (B) torchvision IMAGENET1K_V1 (3 canais, normalização padrão do ImageNet).
 - Experimentos: E1 zero-shot (só o modelo A, saída Cardiomegaly); E2 sonda linear
-  (rede congelada + regressão logística); E3 ajuste fino completo (AdamW, lr 1e-4, até 30
-  epochs, parada antecipada pela AUC de validação).
+  (rede congelada + regressão logística); E3 ajuste fino completo (AdamW, lr 1e-4, orçamento de até
+  2.070 passos = 30 épocas com 100% do treino, igual em todas as frações; validação a cada 69
+  passos, parada após 7 avaliações sem melhora na AUC de validação).
 - 5 sementes por configuração. Métrica principal: AUC no teste. IC 95% por bootstrap;
   comparar inicializações com DeLong (mesma fração) e Wilcoxon (entre sementes).
 - Sem espelhamento horizontal no aumento de dados (inverte a orientação da radiografia).
