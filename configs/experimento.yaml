@@ -3,6 +3,9 @@ dados:
   prop_teste: 0.20
   prop_validacao: 0.10        # do que sobra depois de separar o teste
   imagem: 224
+  raiz: data/raw/Dog_Heart
+  # imagens com medidas desenhadas e VHS no nome (ids 1 a 80); ver docs/dados.md
+  excluir_nome_regex: '^\d+_[\d.]+_\d+\.(png|jpg)$'
 experimento:
   sementes: [0, 1, 2, 3, 4]
   fracoes: [0.05, 0.10, 0.25, 0.50, 1.00]

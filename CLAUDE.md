@@ -18,7 +18,8 @@ canina quando há poucos dados veterinários rotulados?
 - Ao explicar algo ao usuário, definir termos técnicos entre parênteses (ele é leigo em pesquisa).
 
 ## Desenho experimental (fonte: artigo, Seção IV; se divergir, vale o artigo)
-- Dados: DogHeart (Zenodo, doi 10.5281/zenodo.24162813), 1.600 imagens rotuladas.
+- Dados: DogHeart (Zenodo, doi 10.5281/zenodo.24162813), 1.600 imagens rotuladas; excluir as 80
+  com nome id_VHS_flag (ids 1 a 80, regex em configs) e usar as 1.520 restantes. Ver docs/dados.md.
   Tarefa binária: large (cardiomegalia) contra normal + small.
 - Divisão estratificada com semente fixa: 20% teste, 10% do restante validação, resto treino.
   Frações aninhadas do treino: 5, 10, 25, 50 e 100%.
