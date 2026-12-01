@@ -1,2 +1,4 @@
 experimento,init,auc_val,auc_teste,ic95_inf,ic95_sup,C_escolhido,commit_git,data_hora
 E1,humana,0.5846,0.5199,0.4575,0.5862,,74c11c5,2026-12-01T14:55:15
+E2,humana,0.7317,0.7823,0.7299,0.8295,0.01,fd6c758,2026-12-01T15:15:27
+E2,imagenet,0.7941,0.7964,0.7458,0.8423,0.001,fd6c758,2026-12-01T15:15:50
