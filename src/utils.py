@@ -28,3 +28,13 @@ def set_seed(seed):
 def n_for_fraction(fraction, n_total):
     # arredondamento "meio para cima", explícito para não depender do round() bancário
     return int(np.floor(fraction * n_total + 0.5))
+
+
+def git_commit():
+    import subprocess
+    run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    sha = run("rev-parse", "--short", "HEAD") or "sem_git"
+    if run("status", "--porcelain", "--untracked-files=no"):
+        print("aviso: há alterações não commitadas; o resultado será marcado como 'sujo'")
+        sha += "-sujo"
+    return sha

@@ -61,7 +61,7 @@ orders.to_csv(PROCESSED / "ordem_treino.csv", index=False)
 
 size = d["imagem"]
 images = np.stack([preprocess(raw_root / p, size) for p in tqdm(df["caminho"], desc="cache")])
-np.savez_compressed(PROCESSED / f"cache_{size}.npz", image_id=df["image_id"].to_numpy(), imagens=images)
+np.savez_compressed(PROCESSED / f"cache_{size}.npz", image_id=df["image_id"].to_numpy().astype("U"), imagens=images)
 
 per_class = {"large": 7, "normal": 7, "small": 6}
 sample = pd.concat([df[df["classe_original"] == c].sample(k, random_state=d["semente_divisao"])

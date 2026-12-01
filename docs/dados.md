@@ -25,7 +25,7 @@ Dog_Heart/
 
 As contagens batem com a Tabela 1 do artigo original. O rótulo vem da pasta. Classes definidas pelo VHS (Vertebral Heart Score): small < 8,2; normal de 8,2 a 10; large > 10.
 
-Formato: 1.595 PNG (RGBA, sem transparência efetiva) e 5 JPG, todos em `Train/`. Tamanhos variados (PNG de 345 a 1.051 px de largura). No pré-processamento, cada imagem é convertida para tons de cinza e redimensionada inteira para 224 px no lado maior, com a proporção preservada e preenchimento preto até 224 × 224 (`src/data.py`, função `preprocess`). Não se usa recorte central, porque as imagens são mais largas que altas (proporção mediana de 1,25) e o recorte cortaria parte do coração em algumas delas.
+Formato: 1.595 PNG (RGBA, sem transparência efetiva) e 5 JPG, todos em `Train/`. Tamanhos variados (PNG de 345 a 1.051 px de largura). No pré-processamento, cada imagem é convertida para tons de cinza e redimensionada inteira para 224 px no lado maior, com a proporção preservada e preenchimento preto até 224 × 224 (`src/data.py`, função `preprocess`). Não se usa recorte central, porque as imagens são mais largas que altas (proporção mediana largura/altura de 1,25) e o recorte central descartaria as faixas laterais da imagem.
 
 Na extração, foram ignorados os arquivos de sistema do macOS (`__MACOSX/` e `.DS_Store`).
 
@@ -38,8 +38,8 @@ Na extração, foram ignorados os arquivos de sistema do macOS (`__MACOSX/` e `.
 **Justificativa.**
 
 1. **Medidas desenhadas sobre a imagem.** A maior parte dessas imagens traz as linhas de medição do VHS (eixos do coração, segmentos de vértebras) e, em várias, o valor escrito, por exemplo "VHS = 5.7 v + 6.6 v = 12.3 v" em `1_12.3_1.png` e "VHS 12.8v" em `61_12.8_1.png`. Como esse valor define a classe, o modelo poderia aprender a ler a anotação em vez de avaliar a silhueta cardíaca. Algumas das 80 não mostram marcação visível (por exemplo, ids 30 a 37), mas foram excluídas pelo mesmo critério de nome, para manter a regra objetiva.
-2. **Valor de VHS no nome do arquivo.** O segundo campo do nome coincide com o valor escrito na imagem quando ele aparece, por exemplo `53_10.2_0.png` mostra "VHS: 10.2". Portanto, é o VHS da imagem.
-3. **Inconsistência entre o VHS do nome e a classe.** Em 16 das 80 imagens, o VHS do nome contradiz a classe da pasta pelos limiares do próprio artigo (8,2 e 10):
+2. **Valor numérico no nome do arquivo.** Nos casos conferidos em que a imagem traz o VHS escrito, o segundo campo do nome coincide com esse valor, por exemplo `53_10.2_0.png` mostra "VHS: 10.2". Por isso, neste documento o segundo campo é tratado como o VHS da imagem. Os autores do dataset não documentam o significado dos campos do nome; o terceiro campo (0 ou 1) não foi interpretado.
+3. **Inconsistência entre o valor do nome e a classe.** Lendo o segundo campo como VHS (item 2), em 16 das 80 imagens esse valor não corresponde à classe da pasta pelos limiares do artigo original (8,2 e 10):
 
    | Arquivo | VHS no nome | Classe esperada |
    | --- | --- | --- |
@@ -60,8 +60,8 @@ Na extração, foram ignorados os arquivos de sistema do macOS (`__MACOSX/` e `.
    | `Small/51_9.7_0.png` | 9,7 | Normal |
    | `Small/66_8.8_0.png` | 8,8 | Normal |
 
-4. **Origem aparentemente diferente.** Os 5 JPG do dataset estão nesse grupo, os tamanhos variam muito (de 366×342 a 2.840×2.416), e várias imagens têm letras de painel ("A", "(C)", "2B") e textos em português ("Eixo Menor", "Eixo Maior"). Isso sugere figuras de publicações ou de material didático, e não exames do hospital descrito no artigo original. É uma inferência, não um fato verificado.
-5. **Repetição dentro do grupo.** `1_12.3_1.png` e `65_12.3_1.jpg` são a mesma figura.
+4. **Características diferentes do restante do dataset.** Os 5 JPG do dataset estão todos nesse grupo, os tamanhos variam de 345×345 a 2.840×2.416 px, e várias imagens têm letras de painel ("A", "(C)", "2B") e textos em português ("Eixo Menor", "Eixo Maior"). A origem dessas imagens não é informada pelos autores.
+5. **Repetição dentro do grupo.** `1_12.3_1.png` (589×503) e `65_12.3_1.jpg` (2.840×2.416) mostram, na inspeção visual, a mesma figura em resoluções diferentes.
 
 **Imagens excluídas (80).**
 
@@ -91,19 +91,19 @@ Divisão prevista (estratificada, semente fixa): 304 teste (20%), 122 validaçã
 - se o mesmo cão aparece em mais de uma imagem;
 - se imagens repetidas aparecem em classes diferentes.
 
-**Por que não foi feito.** O dataset não traz identificador do animal nem do exame. Uma comparação automática por semelhança de imagem não separou com confiança as cópias reais de radiografias de cães diferentes, porque radiografias laterais de tórax têm composição muito parecida. Sem um critério confiável e reproduzível, optou-se por não excluir nem agrupar imagens por suspeita de duplicidade.
+**Por que não foi feito.** O dataset não traz identificador do animal nem do exame. Uma comparação automática por semelhança de imagem, testada durante a preparação, não separou com confiança as cópias reais de radiografias de cães diferentes. Sem um critério confiável e reproduzível, optou-se por não excluir nem agrupar imagens por suspeita de duplicidade.
 
-**Observação não sistemática.** Durante a inspeção, foram vistos alguns casos de imagens aparentemente idênticas em classes diferentes, por exemplo `Train/Large/392.png` e `Train/Normal/480.png`. Esses casos não foram removidos, e não se sabe quantos outros existem.
+**Observação não sistemática.** Durante a inspeção visual, foram vistos alguns pares de imagens que parecem idênticas e estão em classes diferentes, por exemplo `Train/Large/392.png` e `Train/Normal/480.png`. Esses casos não foram removidos, e não se sabe quantos outros existem.
 
-**Efeito esperado.**
+**Possíveis efeitos (não medidos).**
 
-- Imagens repetidas entre treino e teste podem tornar a AUC levemente otimista.
-- Rótulos divergentes entre cópias adicionam um pouco de ruído de rótulo.
-- Como as duas inicializações (humana e ImageNet) usam exatamente as mesmas divisões, o efeito tende a ser parecido nas duas. A comparação entre elas, que é o resultado principal, é menos afetada que a AUC absoluta.
+- Se houver imagens repetidas entre treino e teste, a AUC no teste pode ficar otimista.
+- Se houver cópias com rótulos diferentes, isso é ruído de rótulo.
+- As duas inicializações (humana e ImageNet) usam exatamente as mesmas divisões, então ficam expostas às mesmas imagens repetidas. Não foi verificado se o efeito sobre as duas é igual.
 
 Essas limitações devem constar em Ameaças à validade no artigo.
 
 **Outras limitações do dataset** (já previstas no plano):
 
-- Os rótulos vêm de limiares fixos de VHS, sem ajuste por raça, e não de um diagnóstico confirmado por ecocardiograma.
-- As imagens são laterais, enquanto o modelo humano foi pré-treinado em radiografias frontais.
+- As classes são definidas por limiares fixos de VHS (iguais para todos os cães). O dataset não traz raça nem diagnóstico por ecocardiograma.
+- As imagens do DogHeart são laterais. O CheXpert, usado no pré-treino do modelo A, é formado em sua maioria por radiografias frontais.
