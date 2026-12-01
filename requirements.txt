@@ -12,6 +12,7 @@ fonttools==4.69.1
 fsspec==2026.9.0
 idna==3.20
 ImageIO==2.38.2
+iniconfig==2.3.1
 Jinja2==3.1.6
 joblib==1.6.0
 kiwisolver==1.5.1
@@ -40,7 +41,10 @@ nvidia-nvtx==13.0.85
 packaging==26.4
 pandas==3.1.2
 pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
 pyparsing==3.3.3
+pytest==9.2.0
 python-dateutil==4.0.0
 PyYAML==6.0.4
 requests==2.34.2

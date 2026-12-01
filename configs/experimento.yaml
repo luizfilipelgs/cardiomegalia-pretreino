@@ -6,6 +6,11 @@ dados:
   raiz: data/raw/Dog_Heart
   # imagens com medidas desenhadas e VHS no nome (ids 1 a 80); ver docs/dados.md
   excluir_nome_regex: '^\d+_[\d.]+_\d+\.(png|jpg)$'
+  contagens_esperadas:          # após a exclusão; ver docs/dados.md
+    large: 656
+    normal: 629
+    small: 235
+  tolerancia_estratificacao: 0.01   # diferença máxima na proporção de positivos entre conjuntos
 experimento:
   sementes: [0, 1, 2, 3, 4]
   fracoes: [0.05, 0.10, 0.25, 0.50, 1.00]

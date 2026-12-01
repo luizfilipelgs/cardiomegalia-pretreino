@@ -25,7 +25,7 @@ Dog_Heart/
 
 As contagens batem com a Tabela 1 do artigo original. O rótulo vem da pasta. Classes definidas pelo VHS (Vertebral Heart Score): small < 8,2; normal de 8,2 a 10; large > 10.
 
-Formato: 1.595 PNG (RGBA, sem transparência efetiva) e 5 JPG, todos em `Train/`. Tamanhos variados (PNG de 345 a 1.051 px de largura). Na leitura, toda imagem é convertida para tons de cinza.
+Formato: 1.595 PNG (RGBA, sem transparência efetiva) e 5 JPG, todos em `Train/`. Tamanhos variados (PNG de 345 a 1.051 px de largura). No pré-processamento, cada imagem é convertida para tons de cinza e redimensionada inteira para 224 px no lado maior, com a proporção preservada e preenchimento preto até 224 × 224 (`src/data.py`, função `preprocess`). Não se usa recorte central, porque as imagens são mais largas que altas (proporção mediana de 1,25) e o recorte cortaria parte do coração em algumas delas.
 
 Na extração, foram ignorados os arquivos de sistema do macOS (`__MACOSX/` e `.DS_Store`).
 
