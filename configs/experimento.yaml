@@ -1,0 +1,29 @@
+dados:
+  semente_divisao: 42
+  prop_teste: 0.20
+  prop_validacao: 0.10        # do que sobra depois de separar o teste
+  imagem: 224
+experimento:
+  sementes: [0, 1, 2, 3, 4]
+  fracoes: [0.05, 0.10, 0.25, 0.50, 1.00]
+  inicializacoes: [humana, imagenet]
+treino:
+  otimizador: adamw
+  lr: 1.0e-4
+  weight_decay: 0.01
+  batch_size: 16
+  max_epocas: 30
+  paciencia: 7
+  precisao_mista: true
+aumento:
+  rotacao_graus: 10
+  zoom: [0.9, 1.1]
+  brilho: 0.10
+  contraste: 0.10
+  espelhamento: false
+sonda_linear:
+  grade_C: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0]
+analise:
+  bootstrap_reamostragens: 2000
+  semente_bootstrap: 123
+  nivel_confianca: 0.95

@@ -1,0 +1,12 @@
+.venv/
+plans/
+data/raw/
+data/processed/*
+!data/processed/splits.csv
+!data/processed/ordem_treino.csv
+checkpoints/
+results/logs/
+__pycache__/
+*.pt
+*.pth
+.ipynb_checkpoints/
