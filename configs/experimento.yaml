@@ -31,6 +31,7 @@ aumento:
   espelhamento: false
 sonda_linear:
   grade_C: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0, 100.0]
+  max_iter: 5000
 analise:
   bootstrap_reamostragens: 2000
   semente_bootstrap: 123
