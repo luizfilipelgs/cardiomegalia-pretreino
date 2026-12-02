@@ -131,3 +131,9 @@ results/
 - Irvin, J. et al. CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison. *AAAI*, 2019. https://doi.org/10.1609/aaai.v33i01.3301590
 - Cohen, J. P. et al. TorchXRayVision: A library of chest X-ray datasets and models. *MIDL*, 2022. https://github.com/mlmed/torchxrayvision
 - Sun, X.; Xu, W. Fast implementation of DeLong's algorithm for comparing the areas under correlated receiver operating characteristic curves. *IEEE Signal Processing Letters*, 21(11), 2014.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+
+The DogHeart radiographs shown in the figures (Li and Zhang, 2024) are not covered by the MIT License; they remain under their original [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
