@@ -53,6 +53,7 @@ scikit-learn==1.9.1
 scipy==1.18.1
 setuptools==78.1.0
 sympy==1.14.0
+tabulate==0.10.0
 threadpoolctl==3.8.0
 tifffile==2026.11.26
 torch==2.14.1+cu130
