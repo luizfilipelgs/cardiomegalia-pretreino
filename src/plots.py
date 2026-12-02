@@ -24,9 +24,14 @@ plt.rcParams.update({
     "axes.titlesize": 8,
     "legend.fontsize": 7,
     "savefig.dpi": 300,
+    "pdf.fonttype": 42,  # TrueType embutida; o PDF eXpress do IEEE rejeita fontes Type 3
+    "ps.fonttype": 42,
 })
 
-comma = FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
+
+def num(nd):
+    """Rótulos de eixo com `nd` casas fixas, vírgula decimal e sinal de menos tipográfico."""
+    return FuncFormatter(lambda v, _: f"{v:.{nd}f}".replace(".", ",").replace("-", "\u2212"))
 
 
 def save(fig, name):
